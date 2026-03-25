@@ -1,0 +1,59 @@
+﻿@model InventroX.Models.Product
+@{ ViewBag.Title = "Sell Item"; }
+
+<div class="row" style="margin-top: 25px;">
+    <div class="col-md-6 col-md-offset-3">
+
+        <div class="panel panel-success" style="box-shadow: 0 5px 15px rgba(0,0,0,0.15);">
+            <div class="panel-heading text-center" style="padding: 15px;">
+                <h3 style="margin: 0;"><i class="fa fa-cash-register"></i> Sell Product</h3>
+                <small style="color: #dff0d8;">Record a new transaction</small>
+            </div>
+
+            <div class="panel-body">
+
+                <div class="well well-sm" style="margin-bottom: 15px;">
+                    <h4 style="margin-top: 0; color: #3c763d;">@Model.ProductName</h4>
+                    <p style="margin-bottom: 0;">Price: <strong>@Model.Price.ToString("C")</strong></p>
+                </div>
+
+                @if (ViewBag.TaxRate > 0)
+                {
+                    <div class="alert alert-warning" style="padding: 10px; margin-bottom: 15px;">
+                        <i class="fa fa-info-circle"></i>
+                        A Sales Tax of <strong>@ViewBag.TaxRate%</strong> will be applied.
+                    </div>
+                }
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("ProductID", Model.ProductID)
+
+                    <div class="form-group">
+                        <label>Select Customer:</label>
+                        @Html.DropDownList("CustomerId", (SelectList)ViewBag.CustomerList, "- Select Customer (Optional) -", new { @class = "form-control" })
+                     </div>
+
+                    <div class="form-group">
+                        <label>Quantity to Sell:</label>
+                        <div class="input-group">
+                            <input type="number" name="QuantityToSell" class="form-control" placeholder="0" min="1" max="@Model.Quantity" required />
+                            <span class="input-group-addon"><i class="fa fa-shopping-cart"></i></span>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 15px 0;" />
+
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fa fa-check"></i> Confirm Sale
+                    </button>
+
+                    <div class="text-center" style="margin-top: 10px;">
+                        <a href="@Url.Action("Index", "Home")" class="text-muted">Cancel</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

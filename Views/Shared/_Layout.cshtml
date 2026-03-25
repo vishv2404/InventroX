@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://bootswatch.com/3/flatly/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @if (User.Identity.IsAuthenticated)
+            {
+                @Html.ActionLink("InventroX", "RedirectToDashboard", "Account", new { area = "" }, new { @class = "navbar-brand" })
+            }
+            else
+            {
+                @Html.ActionLink("InventroX", "Login", "Account", new { area = "" }, new { @class = "navbar-brand" })
+            }
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="nav navbar-nav navbar-right">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <li style="display: flex; align-items: center; height: 50px; margin-top: 5px;">
+                            <span style="margin-right: 15px; color: #2c3e50;">
+                                Hello, <b>@User.Identity.Name</b>
+                            </span>
+                            @Html.ActionLink("Logout", "Logout", "Account", null, new { @class = "btn btn-danger btn-sm" })
+                        </li>
+                    }
+                    else
+                    {
+                        <li>
+                            @Html.ActionLink("Login", "Login", "Account", null, new { @class = "btn btn-success navbar-btn btn-sm", style = "margin-right: 5px;" })
+                        </li>
+                        <li>
+                            @Html.ActionLink("Register", "Register", "Account", null, new { @class = "btn btn-primary navbar-btn btn-sm" })
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

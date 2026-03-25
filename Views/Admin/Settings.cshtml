@@ -1,0 +1,72 @@
+﻿@model InventroX.Models.SystemConfig
+@{ ViewBag.Title = "System Configuration"; }
+
+<div class="row">
+    <div class="col-md-8 col-md-offset-2">
+        <div class="panel panel-primary" style="margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-cogs"></i> System Settings</h3>
+            </div>
+            <div class="panel-body">
+
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-success">
+                        <i class="fa fa-check"></i> @ViewBag.Message
+                    </div>
+                }
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+
+                        <h4 style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-top: 20px;">Inventory Logic</h4>
+                        <div class="form-group">
+                            <label class="control-label col-md-4">Low Stock Warning (Qty)</label>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-exclamation-triangle"></i></span>
+                                    @Html.EditorFor(model => model.LowStockThreshold, new { htmlAttributes = new { @class = "form-control" } })
+                                </div>
+                                <span class="help-block text-muted">Items below this number will show as Red in dashboard.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-4">Sales Tax Rate (%)</label>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-addon">%</span>
+                                    @Html.EditorFor(model => model.TaxRate, new { htmlAttributes = new { @class = "form-control" } })
+                                </div>
+                            </div>
+                        </div>
+
+                        <h4 style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-top: 20px;">Security</h4>
+                        <div class="form-group">
+                            <label class="control-label col-md-4">New User Registration</label>
+                            <div class="col-md-8">
+                                <div class="checkbox">
+                                    <label>
+                                        @Html.EditorFor(model => model.AllowRegistration)
+                                        <strong>Open for Public</strong>
+                                    </label>
+                                </div>
+                                <span class="help-block text-muted">Uncheck this to lock the "Register" page.</span>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="text-right">
+                            <a href="@Url.Action("Dashboard", "Admin")" class="btn btn-default">Cancel</a>
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Configuration</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

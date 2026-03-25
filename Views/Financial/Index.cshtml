@@ -1,0 +1,77 @@
+﻿@model IEnumerable<InventroX.Models.FinancialReportViewModel>
+@{ ViewBag.Title = "Financial Reports"; }
+
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="page-header"><i class="fa fa-chart-pie"></i> Financial Performance</h2>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No financial data found. Start selling or ordering stock!</div>
+}
+
+@foreach (var month in Model)
+{
+    <div class="panel panel-primary" style="margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <div class="panel-heading" style="padding: 15px;">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="panel-title" style="font-size: 24px;">
+                        <i class="fa fa-calendar-alt"></i> @month.MonthName
+                    </h3>
+                </div>
+                <div class="col-md-8 text-right">
+                    <span style="margin-right: 20px;">
+                        Income: <strong>@month.TotalIncome.ToString("C")</strong>
+                    </span>
+                    <span style="margin-right: 20px;">
+                        Expense: <strong>@month.TotalExpense.ToString("C")</strong>
+                    </span>
+                    <span class="label @(month.NetProfit >= 0 ? "label-success" : "label-danger")" style="font-size: 100%;">
+                        Net: @month.NetProfit.ToString("C")
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr class="info">
+                        <th width="20%">Date</th>
+                        <th width="25%" class="text-success">Total Sales (+)</th>
+                        <th width="25%" class="text-danger">Stock Purchases (-)</th>
+                        <th width="30%">Daily Profit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var day in month.DailyStats)
+                    {
+                        <tr>
+                            <td><strong>@day.Date.ToString("dd MMM yyyy")</strong> <small class="text-muted">(@day.Date.DayOfWeek)</small></td>
+                            <td class="text-success">@day.DailySales.ToString("C")</td>
+                            <td class="text-danger">
+                                @if (day.DailyPurchases > 0)
+                                {<span>-@day.DailyPurchases.ToString("C")</span> }
+                            else
+                            { <span>-</span>}
+                            </td>
+                            <td>
+                                @if (day.DailyProfit >= 0)
+                                {
+                                    <strong class="text-success">@day.DailyProfit.ToString("C")</strong>
+                                }
+                                else
+                                {
+                                    <strong class="text-danger">@day.DailyProfit.ToString("C")</strong>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

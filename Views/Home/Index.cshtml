@@ -1,0 +1,148 @@
+﻿@model InventroX.Models.DashboardViewModel
+@{ ViewBag.Title = "Dashboard"; }
+
+<div class="row">
+    <div class="col-md-12">
+        <h2 class="page-header">
+            <i class="fa fa-tachometer-alt"></i> Dashboard
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3"><i class="fa fa-cubes fa-5x"></i></div>
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">@Model.TotalProducts</div>
+                        <div>Total Products</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "Product")">
+                <div class="panel-footer">
+                    <span class="pull-left">View Details</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="panel panel-success">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3"><i class="fa fa-dollar fa-5x"></i></div>
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">@Model.TotalValue.ToString("C0")</div>
+                        <div>Total Value</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "Financial")">
+                <div class="panel-footer">
+                    <span class="pull-left">View Financials</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="panel panel-danger">
+            <div class="panel-heading">
+                <div class="row">
+                    <div class="col-xs-3"><i class="fa fa-warning fa-5x"></i></div>
+                    <div class="col-xs-9 text-right">
+                        <div class="huge" style="font-size: 40px;">@Model.LowStockCount</div>
+                        <div>Low Stock</div>
+                    </div>
+                </div>
+            </div>
+            <a href="@Url.Action("Index", "Product")">
+                <div class="panel-footer">
+                    <span class="pull-left">Check Stock</span>
+                    <span class="pull-right"><i class="fa fa-arrow-circle-right"></i></span>
+                    <div class="clearfix"></div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <i class="fa fa-pie-chart"></i> Inventory Distribution
+            </div>
+            <div class="panel-body" style="padding: 0;">
+                <div id="google_piechart" style="width: 100%; height: 350px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="list-group">
+            <a href="#" class="list-group-item active"><i class="fa fa-bolt"></i> Quick Actions</a>
+            <a href="@Url.Action("Create", "Product")" class="list-group-item">
+                <i class="fa fa-plus text-success"></i> Add New Product
+            </a>
+            <a href="@Url.Action("Index", "Customer")" class="list-group-item">
+                <i class="fa fa-users"></i> Customer Management
+            </a>
+            <a href="@Url.Action("Index", "Product")" class="list-group-item">
+                <i class="fa fa-list-alt text-primary"></i> View All Inventory
+            </a>
+            <a href="@Url.Action("QuickSell", "Product")" class="list-group-item">
+                <i class="fa fa-shopping-cart text-danger"></i> Sell Product
+            </a>
+            <a href="@Url.Action("Index", "Sales")" class="list-group-item">
+                <i class="fa fa-history text-warning"></i> View Sales History
+            </a>
+            <a href="@Url.Action("ExportToCSV", "Product")" class="list-group-item">
+                <i class="fa fa-file-excel text-success"></i> Export Report
+            </a>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script type="text/javascript">
+    google.charts.load('current', {'packages':['corechart']});
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+        var rawLabels = @Html.Raw(Json.Encode(Model.CategoryLabels));
+        var rawCounts = @Html.Raw(Json.Encode(Model.CategoryCounts));
+
+        var dataArray = [['Category', 'Count']];
+
+        if (rawLabels && rawLabels.length > 0) {
+            for (var i = 0; i < rawLabels.length; i++) {
+                dataArray.push([rawLabels[i], rawCounts[i]]);
+            }
+        } else {
+            dataArray.push(['No Data', 1]);
+        }
+
+        var data = google.visualization.arrayToDataTable(dataArray);
+
+        var options = {
+            title: 'Inventory by Category',
+            is3D: true, 
+            pieHole: 0.0, 
+            chartArea: { width: '90%', height: '80%' },
+            legend: { position: 'right' }
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('google_piechart'));
+        chart.draw(data, options);
+    }
+</script>

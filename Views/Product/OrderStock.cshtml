@@ -1,0 +1,59 @@
+﻿@model InventroX.Models.Product
+@{ ViewBag.Title = "Restock Product"; }
+
+<div class="row" style="margin-top: 25px;">
+    <div class="col-md-6 col-md-offset-3">
+
+        <div class="panel panel-info" style="box-shadow: 0 5px 15px rgba(0,0,0,0.15);">
+            <div class="panel-heading text-center" style="padding: 15px;">
+                <h3 style="margin: 0;"><i class="fa fa-truck-loading"></i> Order Stock</h3>
+                <small style="color: #d9edf7;">Restock from Vendor</small>
+            </div>
+
+            <div class="panel-body">
+
+                <div class="well well-sm" style="margin-bottom: 15px;">
+                    <h4 style="margin-top: 0; color: #31708f;">@Model.ProductName</h4>
+                    <p style="margin-bottom: 0;">Current Stock: <span class="badge badge-danger">@Model.Quantity</span></p>
+                </div>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("ProductID", Model.ProductID)
+
+                    <div class="form-group">
+                        <label>Select Supplier:</label>
+                        @Html.DropDownList("VendorID", (SelectList)ViewBag.VendorList, "- Select Vendor -", new { @class = "form-control", required = "required" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Quantity to Order:</label>
+                        <div class="input-group">
+                            <input type="number" name="QuantityOrdered" class="form-control" placeholder="0" min="1" required />
+                            <span class="input-group-addon"><i class="fa fa-cubes"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cost Price Per Unit ($):</label>
+                        <div class="input-group">
+                            <span class="input-group-addon">$</span>
+                            <input type="number" name="CostPrice" class="form-control" placeholder="0.00" step="0.01" required />
+                        </div>
+                    </div>
+
+                    <hr style="margin: 15px 0;" />
+
+                    <button type="submit" class="btn btn-info btn-block">
+                        <i class="fa fa-check"></i> Place Order
+                    </button>
+
+                    <div class="text-center" style="margin-top: 10px;">
+                        <a href="@Url.Action("Index", "Product")" class="text-muted">Cancel</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

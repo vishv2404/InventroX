@@ -1,0 +1,84 @@
+﻿@model InventroX.Models.Customer
+
+@{
+    ViewBag.Title = "Add Customer";
+}
+
+<div class="row" style="margin-top: 30px;">
+    <div class="col-md-6 col-md-offset-3">
+        <div class="panel panel-primary" style="box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-user-plus"></i> Register New Customer</h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Customer Name</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Email Address</label>
+                            <div class="col-md-9">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-envelope"></i></span>
+                                    @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Phone Number</label>
+                            <div class="col-md-9">
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-phone"></i></span>
+                                    @Html.EditorFor(model => model.Phone, new
+                                    {
+                                        htmlAttributes = new
+                                        {
+                                            @class = "form-control",
+                                            placeholder = "10 Digit Mobile Number",
+                                            maxlength = "10",
+                                            type = "text",
+                                            oninput = "this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);"
+                                        }
+                                    })
+                                </div>
+                                @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Address</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.Address, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="text-right">
+                            <a href="@Url.Action("Index")" class="btn btn-default">Cancel</a>
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Customer</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
