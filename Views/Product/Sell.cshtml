@@ -32,13 +32,13 @@
 
                     <div class="form-group">
                         <label>Select Customer:</label>
-                        @Html.DropDownList("CustomerId", (SelectList)ViewBag.CustomerList, "- Select Customer (Optional) -", new { @class = "form-control" })
+                        @Html.DropDownList("CustomerId", (SelectList)ViewBag.CustomerList, "- Walk-in-Customer -", new { @class = "form-control" })
                      </div>
 
                     <div class="form-group">
                         <label>Quantity to Sell:</label>
                         <div class="input-group">
-                            <input type="number" name="QuantityToSell" class="form-control" placeholder="0" min="1" max="@Model.Quantity" required />
+                            <input type="number" name="QuantityToSell" class="form-control" placeholder="0" min="1" required />
                             <span class="input-group-addon"><i class="fa fa-shopping-cart"></i></span>
                         </div>
                     </div>
@@ -50,7 +50,7 @@
                     </button>
 
                     <div class="text-center" style="margin-top: 10px;">
-                        <a href="@Url.Action("Index", "Home")" class="text-muted">Cancel</a>
+                        <a href="@Url.Action("Index")" class="text-muted">Cancel</a>
                     </div>
                 }
             </div>

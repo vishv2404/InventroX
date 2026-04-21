@@ -38,7 +38,16 @@
                                 @Html.ValidationMessageFor(model => model.Category, "", new { @class = "text-danger" })
                             </div>
                         </div>
-
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Select Vendor</label>
+                            <div class="col-md-9">
+                                @Html.DropDownList("VendorID",
+                                    (IEnumerable<SelectListItem>)ViewBag.VendorList,
+                                    "- Select Vendor -",
+                                    new { @class = "form-control" })
+                                @Html.ValidationMessage("VendorID", "", new { @class = "text-danger" })
+                            </div>
+                        </div>
                         <div class="form-group">
                             <label class="control-label col-md-3">Price (₹)</label>
                             <div class="col-md-9">

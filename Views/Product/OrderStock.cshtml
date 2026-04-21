@@ -1,6 +1,14 @@
 ﻿@model InventroX.Models.Product
 @{ ViewBag.Title = "Restock Product"; }
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible">
+        <button type="button" class="close" data-dismiss="alert">&times;</button>
+        <strong>@TempData["Error"]</strong>
+    </div>
+}
+
 <div class="row" style="margin-top: 25px;">
     <div class="col-md-6 col-md-offset-3">
 

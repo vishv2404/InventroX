@@ -21,5 +21,8 @@ namespace InventroX.Models
         [Required]
         [Display(Name = "Quantity in Stock")]
         public int Quantity { get; set; }
+        [Required]
+        public int? VendorID { get; set; }
+        public virtual Vendor Vendor { get; set; }
     }
 }

@@ -192,6 +192,18 @@
     <Compile Include="Migrations\202604100922008_ChangeVendorToCustomerInSales.Designer.cs">
       <DependentUpon>202604100922008_ChangeVendorToCustomerInSales.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202604161106489_UpdateVendorAndProductModels.cs" />
+    <Compile Include="Migrations\202604161106489_UpdateVendorAndProductModels.Designer.cs">
+      <DependentUpon>202604161106489_UpdateVendorAndProductModels.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202604210804016_RemoveVendorIdFromProducts.cs" />
+    <Compile Include="Migrations\202604210804016_RemoveVendorIdFromProducts.Designer.cs">
+      <DependentUpon>202604210804016_RemoveVendorIdFromProducts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202604210807304_MakeVendorIdOptional.cs" />
+    <Compile Include="Migrations\202604210807304_MakeVendorIdOptional.Designer.cs">
+      <DependentUpon>202604210807304_MakeVendorIdOptional.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\AdminViewModel.cs" />
     <Compile Include="Models\Customer.cs" />
@@ -351,6 +363,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202604100922008_ChangeVendorToCustomerInSales.resx">
       <DependentUpon>202604100922008_ChangeVendorToCustomerInSales.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202604161106489_UpdateVendorAndProductModels.resx">
+      <DependentUpon>202604161106489_UpdateVendorAndProductModels.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202604210804016_RemoveVendorIdFromProducts.resx">
+      <DependentUpon>202604210804016_RemoveVendorIdFromProducts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202604210807304_MakeVendorIdOptional.resx">
+      <DependentUpon>202604210807304_MakeVendorIdOptional.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

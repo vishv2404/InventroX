@@ -42,7 +42,7 @@ namespace InventroX.Controllers
             ViewBag.Source = source;
 
             ViewBag.CategoryList = GetCategories();
-
+            ViewBag.VendorList = new SelectList(db.Vendors.ToList(), "VendorID", "VendorName");
             return View();
         }
 
@@ -65,6 +65,7 @@ namespace InventroX.Controllers
 
             ViewBag.CategoryList = GetCategories();
             ViewBag.Source = source;
+            ViewBag.VendorList = new SelectList(db.Vendors.ToList(), "VendorID", "VendorName");
             return View(product);
         }
 
@@ -83,7 +84,7 @@ namespace InventroX.Controllers
             }
 
             ViewBag.CategoryList = GetCategories();
-
+            ViewBag.VendorList = new SelectList(db.Vendors.ToList(), "VendorID", "VendorName", product.VendorID);
             return View(product);
         }
 
@@ -99,6 +100,7 @@ namespace InventroX.Controllers
             }
 
             ViewBag.CategoryList = GetCategories();
+            ViewBag.VendorList = new SelectList(db.Vendors.ToList(), "VendorID", "VendorName", product.VendorID);
             return View(product);
         }
 
@@ -165,9 +167,8 @@ namespace InventroX.Controllers
 
             if (QuantityToSell > product.Quantity)
             {
-                ViewBag.Error = $"Error: You only have {product.Quantity} left in stock!";
-                ViewBag.CustomerList = new SelectList(db.Customers.ToList(), "CustomerId", "Name");
-                return View(product);
+                TempData["Error"] = $"Insufficient stock! You only have {product.Quantity} units available. Please order more stock.";
+                return RedirectToAction("OrderStock", new { id = ProductID });
             }
 
             string customerName = "Walk-in Customer";
@@ -305,13 +306,18 @@ namespace InventroX.Controllers
             Response.End();
         }
 
-        public ActionResult QuickSell()
+        public ActionResult QuickSell(int ProductID, int QuantityToSell, int? CustomerId)
         {
+            var product = db.Products.Find(ProductID);
             var productList = db.Products.Select(p => new {
                 ProductID = p.ProductID,
                 DisplayText = p.ProductName + " (Stock: " + p.Quantity + ")"
             }).ToList();
-
+            if (QuantityToSell > product.Quantity)
+            {
+                TempData["Error"] = $"Insufficient stock! You only have {product.Quantity} units available. Please order more stock.";
+                return RedirectToAction("OrderStock", new { id = ProductID });
+            }
             ViewBag.ProductList = new SelectList(productList, "ProductID", "DisplayText");
 
             ViewBag.CustomerList = new SelectList(db.Customers.ToList(), "CustomerId", "Name");
