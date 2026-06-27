@@ -1,1 +1,1 @@
-"# Inventory_Management_System-.Net-MVC-" 
+InventroX (Inventory Management System )
